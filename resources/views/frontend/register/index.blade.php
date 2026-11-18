@@ -130,12 +130,20 @@
                                     <div class="mb-3">
                                         <label class="form-label">Password</label>
                                         <div class="input-group auth-pass-inputgroup">
-                                            <input type="password" class="form-control" name="password" placeholder="Masukkan password" aria-describedby="pwd-addon-1">
+                                            <input type="password" class="form-control" name="password" id="password-1" placeholder="Masukkan password" aria-describedby="pwd-addon-1">
                                             <button class="btn btn-light" type="button" id="pwd-addon-1"><i class="mdi mdi-eye-outline"></i></button>
                                         </div>
                                     </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Konfirmasi Password</label>
+                                        <div class="input-group auth-pass-inputgroup">
+                                            <input type="password" class="form-control" name="password_confirmation" id="password-confirm-1" placeholder="Ulangi password" aria-describedby="pwd-confirm-addon-1">
+                                            <button class="btn btn-light" type="button" id="pwd-confirm-addon-1"><i class="mdi mdi-eye-outline"></i></button>
+                                        </div>
+                                        <div id="password-match-msg-1" class="form-text" style="display:none;"></div>
+                                    </div>
                                     <div class="mt-3 d-grid">
-                                        <button class="btn btn-primary waves-effect waves-light" type="submit">Daftar</button>
+                                        <button class="btn btn-primary waves-effect waves-light" type="submit" id="submit-nonsatker">Daftar</button>
                                     </div>
                                     <div class="mt-3 text-center">
                                         <p class="mb-0">Sudah punya akun? <a href="{{url('user/login')}}" class="fw-medium text-primary">Masuk</a></p>
@@ -176,12 +184,20 @@
                                     <div class="mb-3">
                                         <label class="form-label">Password</label>
                                         <div class="input-group auth-pass-inputgroup">
-                                            <input type="password" class="form-control" name="password" placeholder="Masukkan password (min. 6 karakter)" aria-describedby="pwd-addon-2">
+                                            <input type="password" class="form-control" name="password" id="password-2" placeholder="Masukkan password (min. 6 karakter)" aria-describedby="pwd-addon-2">
                                             <button class="btn btn-light" type="button" id="pwd-addon-2"><i class="mdi mdi-eye-outline"></i></button>
                                         </div>
                                     </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Konfirmasi Password</label>
+                                        <div class="input-group auth-pass-inputgroup">
+                                            <input type="password" class="form-control" name="password_confirmation" id="password-confirm-2" placeholder="Ulangi password" aria-describedby="pwd-confirm-addon-2">
+                                            <button class="btn btn-light" type="button" id="pwd-confirm-addon-2"><i class="mdi mdi-eye-outline"></i></button>
+                                        </div>
+                                        <div id="password-match-msg-2" class="form-text" style="display:none;"></div>
+                                    </div>
                                     <div class="mt-3 d-grid">
-                                        <button class="btn btn-success waves-effect waves-light" type="submit">Daftar</button>
+                                        <button class="btn btn-success waves-effect waves-light" type="submit" id="submit-satker">Daftar</button>
                                     </div>
                                     <div class="mt-3 text-center">
                                         <p class="mb-0">Sudah punya akun? <a href="{{url('user/login')}}" class="fw-medium text-primary">Masuk</a></p>
@@ -214,14 +230,36 @@
         }
 
         // Toggle show/hide password
-        document.getElementById('pwd-addon-1').addEventListener('click', function() {
-            const pwd = this.previousElementSibling;
-            pwd.type = pwd.type === 'password' ? 'text' : 'password';
+        ['pwd-addon-1', 'pwd-addon-2', 'pwd-confirm-addon-1', 'pwd-confirm-addon-2'].forEach(function(id) {
+            document.getElementById(id).addEventListener('click', function() {
+                const pwd = this.previousElementSibling;
+                pwd.type = pwd.type === 'password' ? 'text' : 'password';
+            });
         });
-        document.getElementById('pwd-addon-2').addEventListener('click', function() {
-            const pwd = this.previousElementSibling;
-            pwd.type = pwd.type === 'password' ? 'text' : 'password';
-        });
+
+        function checkPasswordMatch(pwdId, confirmId, msgId, submitId) {
+            const pwd = document.getElementById(pwdId);
+            const confirm = document.getElementById(confirmId);
+            const msg = document.getElementById(msgId);
+            const submit = document.getElementById(submitId);
+            confirm.addEventListener('input', function() {
+                if (confirm.value === '') { msg.style.display = 'none'; return; }
+                if (pwd.value === confirm.value) {
+                    msg.style.display = 'block';
+                    msg.className = 'form-text text-success';
+                    msg.textContent = 'Password cocok ✓';
+                    submit.disabled = false;
+                } else {
+                    msg.style.display = 'block';
+                    msg.className = 'form-text text-danger';
+                    msg.textContent = 'Password tidak cocok ✗';
+                    submit.disabled = true;
+                }
+            });
+        }
+
+        checkPasswordMatch('password-1', 'password-confirm-1', 'password-match-msg-1', 'submit-nonsatker');
+        checkPasswordMatch('password-2', 'password-confirm-2', 'password-match-msg-2', 'submit-satker');
 
         // Auto-hide alerts
         window.setTimeout(function() {

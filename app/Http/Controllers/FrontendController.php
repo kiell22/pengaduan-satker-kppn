@@ -27,7 +27,7 @@ class FrontendController extends Controller
             'email'        => 'required',
             'phone_number' => 'required',
             'address'      => 'required',
-            'password'     => 'required|min:6|max:20',
+            'password'     => 'required|min:6|max:20|confirmed',
         ]);
         $society               = new Society;
         $society->name         = $request->name;
@@ -43,6 +43,8 @@ class FrontendController extends Controller
             $photo_name = time() . '_' . $photo->getClientOriginalName();
             $photo->move('avatar_society', $photo_name);
             $society->photo = $photo_name;
+        } else {
+            $society->photo = 'noimage.png';
         }
 
         $result = $society->save();
@@ -67,7 +69,7 @@ class FrontendController extends Controller
             'username'        => 'required|unique:satker',
             'email'           => 'required|email|unique:satker',
             'phone_number'    => 'nullable',
-            'password'        => 'required|min:6|max:20',
+            'password'        => 'required|min:6|max:20|confirmed',
         ]);
         $satker = new Satker;
         $satker->kode_satker     = $request->kode_satker;
